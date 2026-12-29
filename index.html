@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#17140F">
 <title>Frontend Development · Skill Shikshya MERN course</title>
-<meta name="description" content="50 days of frontend for the Skill Shikshya MERN course: HTML, CSS, JavaScript and React, one interactive notebook per class.">
+<meta name="description" content="50 two-hour frontend classes for the Skill Shikshya MERN course: HTML, CSS, JavaScript, React, TypeScript and a full-stack final project.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Special+Elite&display=swap" rel="stylesheet">
@@ -59,6 +59,12 @@
   .roadtitle{margin-top:46px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
   .roadtitle h2{font-family:Fraunces,Georgia,serif;font-size:clamp(30px,4vw,44px);font-weight:600;letter-spacing:-.02em}
   .roadtitle p{color:var(--dim);font-size:15px}
+  .howto{display:grid;grid-template-columns:minmax(140px,15fr) minmax(0,50fr) minmax(0,45fr) minmax(140px,10fr);gap:6px;margin-top:18px}
+  .howto div{background:rgba(255,255,255,.05);border-radius:10px;padding:12px 14px;min-width:0}
+  .howto div:nth-child(2){background:rgba(142,59,74,.35)}.howto div:nth-child(3){background:rgba(94,142,106,.3)}
+  .howto b{display:block;font-family:Fraunces,serif;font-size:20px}
+  .howto span{display:block;font-size:13px;color:var(--muted);line-height:1.35;margin-top:2px}
+  @media (max-width:700px){.howto{grid-template-columns:1fr 1fr}}
   .stage{position:relative;margin-top:34px;padding-left:clamp(0px,3vw,34px)}
   .stage::before{content:"";position:absolute;left:clamp(0px,1.1vw,12px);top:62px;bottom:-34px;border-left:2px dashed rgba(243,222,147,.18)}
   .stage:last-of-type::before{bottom:0}
@@ -72,11 +78,14 @@
   .sh .rng em{font-style:normal;color:var(--hl)}
 
   .days{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:14px;margin-top:18px}
-  .day{position:relative;display:flex;flex-direction:column;min-height:158px;padding:16px 16px 14px 28px;border-radius:5px 12px 12px 5px;text-decoration:none;overflow:hidden;
+  .day{position:relative;display:flex;flex-direction:column;min-height:190px;padding:16px 16px 14px 28px;border-radius:5px 12px 12px 5px;text-decoration:none;overflow:hidden;
        background:#221E17;border:1px solid rgba(255,255,255,.06);box-shadow:inset 9px 0 0 rgba(0,0,0,.25);transition:transform .2s,background .2s}
   .day .d{font-family:"Special Elite",monospace;font-size:12px;letter-spacing:.14em;color:var(--dim);display:flex;align-items:center;gap:7px}
   .day .t{font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600;line-height:1.15;margin-top:8px;color:#BDB49F}
-  .day .k{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:12px}
+  .day .k{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  .day .b{margin-top:auto;padding-top:12px;font-size:13px;line-height:1.4;color:var(--dim)}
+  .day .b i{font-style:normal;font-family:"Special Elite",monospace;font-size:10px;letter-spacing:.14em;color:var(--leaf);margin-right:7px}
+  .day.open .b{color:#E8DCC0}.day.next .b{color:#C9DAE8}
   .day .k span{font-size:12px;color:var(--dim);border:1px solid rgba(255,255,255,.09);border-radius:999px;padding:3px 9px}
   .day .st{position:absolute;right:12px;top:13px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:5px}
   .day .st svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -110,9 +119,9 @@
 </head>
 <body>
 <header class="wrap">
-  <p class="kick">Skill Shikshya · MERN course · Frontend</p>
+  <p class="kick">Skill Shikshya · MERN course · Frontend · 2-hour classes</p>
   <h1>50 days of <em>frontend.</em></h1>
-  <p class="sub">From your first HTML tag to your own React app. One interactive notebook for every class. A new one opens on each class day, and you can come back to any open one whenever you need to.</p>
+  <p class="sub">From HTML and CSS to TypeScript, testing and a full-stack React app. 50 classes of 2 hours each, every one with a hands-on build. A new notebook opens on each class day, and you can come back to any open one whenever you need to.</p>
   <p class="hand">with Puspa Limbu, Frontend Developer at Vrit</p>
   <div class="progress"><div class="bar"><i id="bar"></i></div><b id="count"></b><span id="countSub"></span></div>
   <div class="now" id="now"></div>
@@ -122,6 +131,12 @@
 
 <main class="wrap">
   <div class="roadtitle"><h2>The road map</h2><p>The plan for all 50 classes. It may shift a little as we go.</p></div>
+  <div class="howto" aria-label="How a 2-hour class runs">
+    <div><b>15 min</b><span>Recap &amp; your questions</span></div>
+    <div><b>50 min</b><span>New concepts, with live demos</span></div>
+    <div><b>45 min</b><span>Build it yourself, hands-on</span></div>
+    <div><b>10 min</b><span>Wrap-up &amp; the challenge</span></div>
+  </div>
   <div id="road"></div>
 
   <div class="tips">
@@ -143,67 +158,67 @@
 const OPEN = 1;
 
 const STAGES = [
-  { t:'Web foundations', d:'Pages that look good on any screen.', days:[
-    ['How a webpage is made', ['What HTML is','Tags & elements','Your first page'], 0],
-    ['Text, links & images', ['Headings & lists','Links','Images & file paths'], 0],
-    ['Forms & tables', ['Inputs & labels','Buttons','Tables'], 0],
-    ['Meaningful HTML', ['Semantic tags','Accessibility','Mini project: about-me page'], 1],
-    ['Your first CSS', ['What CSS is','Selectors','Colours & fonts'], 0],
-    ['The box model', ['Margin & padding','Borders','Width & box-sizing'], 0],
-    ['Text, colour & backgrounds', ['Units: px, rem, %','Google Fonts','Backgrounds'], 0],
-    ['Flexbox', ['Rows & columns','Aligning things','Spacing with gap'], 0],
-    ['CSS Grid', ['Grid layouts','Rows & columns','Card grids'], 0],
-    ['Position & polish', ['Position & z-index','Hover & focus','Transitions'], 0],
-    ['Responsive design', ['Mobile-first','Media queries','Fluid images'], 0],
-    ['Project: a responsive landing page', ['HTML + CSS together','Works on any screen'], 1],
-    ['Git & GitHub', ['Saving versions','Pushing to GitHub','Publishing with Pages'], 0],
+  { t:'HTML & CSS', d:'Real, responsive pages, published on the web.', days:[
+    ['How a webpage is made', ['Page structure','h1, p, img, a, button','Live editing'], 'Your profile page', 0],
+    ['CSS: painting the page', ['Adding CSS 3 ways','Selectors & specificity','Colours & fonts','The cascade'], 'Style your Day 01 profile page', 0],
+    ['Box model & units', ['margin, padding, border','box-sizing & display','px, rem, %, vw'], 'A polished profile card', 0],
+    ['Semantic HTML, forms & tables', ['header, nav, main, footer','Forms & inputs','Tables','Accessibility basics'], 'A styled sign-up form', 0],
+    ['Flexbox', ['Main & cross axis','Alignment & gap','Wrapping'], 'A navbar and hero section', 0],
+    ['CSS Grid', ['Columns & rows','Areas & auto-fit','Grid vs Flexbox'], 'A photo gallery and dashboard layout', 0],
+    ['Responsive design', ['Mobile-first','Media queries','clamp() & fluid type','Responsive images'], 'Make your layouts work on phones', 0],
+    ['CSS that feels alive', ['CSS variables','Pseudo-classes & elements','Transitions & animations'], 'Animated cards and a dark-mode toggle', 0],
+    ['Git & GitHub', ['Commits & branches','Push & pull requests','GitHub Pages'], 'Publish your site with a live link', 0],
+    ['Project: a landing page', ['From design to code','Responsive & accessible'], 'A multi-section landing page, deployed', 1],
   ]},
-  { t:'JavaScript fundamentals', d:'Making pages react to people.', days:[
-    ['Hello, JavaScript', ['What JS does','The console','Variables & data types'], 0],
-    ['Making decisions', ['Operators','if / else','Comparisons'], 0],
-    ['Loops & arrays', ['Lists of things','for loops','Looping over arrays'], 0],
-    ['Functions', ['Inputs & return','Arrow functions','Scope'], 0],
-    ['Objects & array methods', ['Objects','map, filter, find','Arrays of objects'], 0],
-    ['The DOM', ['Finding elements','Changing text & styles','Adding elements'], 0],
-    ['Events', ['Clicks','Typing & forms','preventDefault'], 0],
-    ['Project: a to-do list', ['DOM + events','Saving with localStorage'], 1],
-    ['Modern JavaScript', ['Template literals','Destructuring & spread','Modules'], 0],
-    ['Waiting for things', ['setTimeout','Promises','async / await'], 0],
-    ['Fetching data from APIs', ['JSON','fetch','Mini project: a live data app'], 1],
+  { t:'JavaScript', d:'Logic, the DOM and data from the internet.', days:[
+    ['JavaScript essentials', ['Variables & types','Operators & conditions','DevTools console'], 'A tip calculator', 0],
+    ['Functions & loops', ['Arrow functions','Scope','Callbacks','Loops'], 'Small utility functions', 0],
+    ['Arrays & objects', ['map, filter, reduce, find','Destructuring & spread','Sorting'], 'Search and filter a product list', 0],
+    ['The DOM', ['Selecting & creating elements','Rendering from data','Classes & styles'], 'Product cards built from an array', 0],
+    ['Events & forms', ['click, input, submit','Event delegation','Live validation'], 'A form with live validation', 0],
+    ['Project: a to-do app', ['DOM + events + state','localStorage'], 'Add, edit, delete and filter tasks', 1],
+    ['Asynchronous JavaScript', ['The event loop','Promises','async / await & try/catch'], 'A fake loading flow with errors', 0],
+    ['Fetch & REST APIs', ['HTTP methods & status codes','JSON','Loading & error states'], 'A user directory from a public API', 0],
+    ['Modules & tooling', ['ES modules','npm & package.json','Vite'], 'Split your app into modules', 0],
+    ['JavaScript under the hood', ['Closures','this & classes','Optional chaining'], 'Interview-style exercises', 0],
+    ['Project: a search app', ['API + DOM + async','Debounced search'], 'A movie or weather search app', 1],
+    ['Debugging & problem-solving', ['Breakpoints','Reading errors','The Network tab'], 'Fix a broken app together', 0],
   ]},
-  { t:'React fundamentals', d:'Building pages from reusable pieces.', days:[
-    ['Why React?', ['What React solves','Setting up with Vite','Project structure'], 0],
-    ['Components & JSX', ['Your first component','JSX rules','Nesting components'], 0],
-    ['Props', ['Passing data','Reusable cards','children'], 0],
-    ['Lists & conditions', ['Rendering lists','Keys','Showing & hiding'], 0],
-    ['Styling React apps', ['CSS in React','Class names','Component styles'], 0],
-    ['Project: a React portfolio', ['A page built from components'], 1],
+  { t:'React fundamentals', d:'Thinking in components.', days:[
+    ['Hello, React', ['Why React','Vite setup','JSX & components'], 'Turn a static page into components', 0],
+    ['Props & composition', ['Props & children','Lists & keys','Conditional rendering'], 'A product catalogue UI', 0],
+    ['State & events', ['useState','Event handlers','Controlled inputs'], 'A counter and a live form', 0],
+    ['Data flow', ['Lifting state up','Derived state','Parent & child'], 'A shopping cart', 0],
+    ['useEffect & fetching', ['Side effects','Fetching data','Cleanup'], 'An API-powered list', 0],
+    ['Tailwind CSS', ['Utility classes','Responsive variants','Reusable components'], 'Restyle the catalogue with Tailwind', 0],
+    ['React Router', ['Routes & links','URL params','Layouts & 404'], 'A multi-page shop', 0],
+    ['Project: a React app', ['Router + API + state'], 'A multi-page app with live data', 1],
   ]},
-  { t:'Practical React', d:'The features real apps need.', days:[
-    ['State with useState', ['What state is','Updating state','Re-rendering'], 0],
-    ['Forms in React', ['Controlled inputs','Handling submit','Several inputs'], 0],
-    ['Sharing state', ['Lifting state up','Parent & child data'], 0],
-    ['useEffect', ['Side effects','Running code on load','Cleaning up'], 0],
-    ['APIs in React', ['Fetching in components','Loading & error states'], 0],
-    ['Routing', ['React Router','Pages & links','URL parameters'], 0],
-    ['Context & useRef', ['Global state with Context','useRef'], 0],
-    ['Custom hooks', ['Reusing logic','Organising folders'], 0],
-    ['Better forms', ['Validation','Helpful error messages'], 0],
-    ['Project: a multi-page app', ['Routing + API + state'], 1],
+  { t:'Advanced React', d:'The tools real teams use.', days:[
+    ['More hooks', ['useRef','useContext','useReducer'], 'A theme switcher and a cart reducer', 0],
+    ['Custom hooks & structure', ['Reusing logic','Folder structure'], 'useFetch and useLocalStorage hooks', 0],
+    ['Forms at scale', ['React Hook Form','Zod validation'], 'A multi-step sign-up form', 0],
+    ['Server state', ['TanStack Query','Caching','Mutations'], 'A cached CRUD list', 0],
+    ['Global state', ['Redux Toolkit','Slices','When you need it'], 'A cart with Redux Toolkit', 0],
+    ['TypeScript basics', ['Types & interfaces','Unions','Generics'], 'Type a JavaScript module', 0],
+    ['TypeScript with React', ['Typing props & state','Events','API responses'], 'Convert a component to TypeScript', 0],
+    ['Performance', ['memo, useMemo, useCallback','Lazy loading','Profiler'], 'Speed up a slow list', 0],
+    ['Testing', ['Vitest','React Testing Library'], 'Tests for your components', 0],
+    ['Accessibility & UX', ['Keyboard & ARIA','Empty, loading & error states'], 'Audit and fix an app', 0],
   ]},
-  { t:'Building real apps', d:'Putting it all together, then making it better.', days:[
-    ['Planning an app', ['Idea to screens','Breaking into components','Data flow'], 0],
-    ['Talking to your backend', ['Connecting to the MERN API','Create, read, update, delete'], 0],
-    ['Login on the frontend', ['Login & sign-up forms','Tokens','Protected pages'], 0],
-    ['Debugging like a pro', ['DevTools','React DevTools','The Network tab'], 0],
-    ['Polish & deploy', ['Speed & accessibility','Environment variables','Going live'], 0],
+  { t:'Frontend meets backend', d:'Connecting React to the MERN API.', days:[
+    ['Talking to Express', ['axios & an API layer','Environment variables','CORS'], 'Connect React to the course API', 0],
+    ['Authentication', ['Login & sign-up','JWT','Protected routes'], 'Login with an auth context', 0],
+    ['A CRUD dashboard', ['Tables & forms','Pagination','Search & filters'], 'An admin dashboard', 0],
+    ['Uploads & errors', ['File & image upload','Error boundaries','Toasts'], 'A profile photo upload', 0],
+    ['Deployment', ['Production builds','Vercel or Netlify','CI basics'], 'Your app live, talking to the live API', 0],
   ]},
-  { t:'Final project', d:'Your own app, plus revision and preparation.', days:[
-    ['Final project kick-off', ['Pick your idea','Plan screens & data'], 1],
-    ['Build day 1', ['Core pages & components'], 1],
-    ['Build day 2', ['Connect the data','Code review'], 1],
-    ['Revision & interview prep', ['HTML → CSS → JS → React','Common questions'], 0],
-    ['Demo day', ['Present your app','What to learn next'], 1],
+  { t:'Final project', d:'Your own full-stack app, then getting ready for work.', days:[
+    ['Final project kick-off', ['Idea & wireframes','Component & data plan','Repo & tasks'], 'Your project plan and repository', 1],
+    ['Build day 1', ['Core features'], 'The main screens working', 1],
+    ['Build day 2', ['Backend integration','Code review'], 'Real data, reviewed code', 1],
+    ['Polish & job prep', ['Testing & deploying','Portfolio & CV','React interview questions'], 'A deployed project and a portfolio', 1],
+    ['Demo day', ['Present your app','What to learn next'], 'Show your project to the class', 1],
   ]},
 ];
 
@@ -215,7 +230,7 @@ const CAL = '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" r
 const pad = n => String(n).padStart(2,'0');
 
 let total = 0; const all = [];
-STAGES.forEach(s => s.days.forEach(d => all.push({ day: ++total, t: d[0], k: d[1], proj: !!d[2], stage: s })));
+STAGES.forEach(s => s.days.forEach(d => all.push({ day: ++total, t: d[0], k: d[1], b: d[2], proj: !!d[3], stage: s })));
 
 /* stages + days */
 let road = '', nav = '';
@@ -232,7 +247,7 @@ function card(d){
   const open = d.day <= OPEN, next = d.day === OPEN + 1;
   const cls = 'day ' + (open ? 'open' : next ? 'next locked' : 'locked') + (d.proj ? ' proj' : '');
   const st = open ? `open ${OPENI}` : next ? `next class ${CAL}` : `locked ${LOCK}`;
-  const inner = `<span class="d">DAY ${pad(d.day)}</span><span class="st">${st}</span><p class="t">${esc(d.t)}</p><span class="k">${d.k.map(x => `<span>${esc(x)}</span>`).join('')}</span>`;
+  const inner = `<span class="d">DAY ${pad(d.day)}</span><span class="st">${st}</span><p class="t">${esc(d.t)}</p><span class="k">${d.k.map(x => `<span>${esc(x)}</span>`).join('')}</span><span class="b"><i>BUILD</i>${esc(d.b)}</span>`;
   return open ? `<a class="${cls}" href="day${pad(d.day)}/">${inner}</a>`
               : `<div class="${cls}" data-day="${d.day}" tabindex="0" role="button" aria-disabled="true">${inner}</div>`;
 }
@@ -241,8 +256,8 @@ $('#road').innerHTML = road; $('#nav').innerHTML = nav;
 /* open now + next class */
 const cur = all[Math.min(OPEN, total) - 1], nxt = all[OPEN];
 $('#now').innerHTML =
-  `<a class="feat" href="day${pad(cur.day)}/"><div><span class="tag">OPEN NOW · DAY ${pad(cur.day)} OF ${total}</span><p class="t">${esc(cur.t)}</p><p class="k">${cur.k.map(esc).join(' · ')}</p></div><span class="go">Open the notebook →</span></a>` +
-  (nxt ? `<div class="feat next"><div><span class="tag">NEXT CLASS · DAY ${pad(nxt.day)}</span><p class="t">${esc(nxt.t)}</p><p class="k">${nxt.k.map(esc).join(' · ')}</p></div><span class="go">🔒 Opens on class day</span></div>` : '');
+  `<a class="feat" href="day${pad(cur.day)}/"><div><span class="tag">OPEN NOW · DAY ${pad(cur.day)} OF ${total}</span><p class="t">${esc(cur.t)}</p><p class="k">${cur.k.map(esc).join(' · ')}</p><p class="k"><b>Built in class:</b> ${esc(cur.b)}</p></div><span class="go">Open the notebook →</span></a>` +
+  (nxt ? `<div class="feat next"><div><span class="tag">NEXT CLASS · DAY ${pad(nxt.day)}</span><p class="t">${esc(nxt.t)}</p><p class="k">${nxt.k.map(esc).join(' · ')}</p><p class="k"><b>You'll build:</b> ${esc(nxt.b)}</p></div><span class="go">🔒 Opens on class day</span></div>` : '');
 
 /* progress */
 $('#count').textContent = `${Math.min(OPEN,total)} / ${total}`;
