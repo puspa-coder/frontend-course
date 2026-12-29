@@ -121,7 +121,7 @@
 <header class="wrap">
   <p class="kick">Skill Shikshya · MERN course · Frontend · 2-hour classes</p>
   <h1>50 days of <em>frontend.</em></h1>
-  <p class="sub">From HTML and CSS to TypeScript, testing and a full-stack React app. 50 classes of 2 hours each, every one with a hands-on build. A new notebook opens on each class day, and you can come back to any open one whenever you need to.</p>
+  <p class="sub">A quick start in HTML and CSS, then deep into JavaScript, React, TypeScript and the tools real teams use. 50 classes of 2 hours each, every one with a hands-on build. A new notebook opens on each class day, and you can come back to any open one whenever you need to.</p>
   <p class="hand">with Puspa Limbu, Frontend Developer at Vrit</p>
   <div class="progress"><div class="bar"><i id="bar"></i></div><b id="count"></b><span id="countSub"></span></div>
   <div class="now" id="now"></div>
@@ -144,7 +144,7 @@
     <div class="tip"><b>💻 On a laptop</b>Use → and ← to turn pages. Press F for full screen and G to jump to any page.</div>
     <div class="tip"><b>✎ Make it yours</b>Tap ✎ draw to write on any page with a pen, chalk or highlighter. Your notes stay until you reload.</div>
   </div>
-  <footer>Frontend part of the Skill Shikshya MERN course.<br>The M, E and N (MongoDB, Express and Node) are taught in the backend part of the course.</footer>
+  <footer>Frontend part of the Skill Shikshya MERN course.<br>After these 50 classes, the backend part covers the M, E and N: MongoDB, Express and Node.</footer>
 </main>
 <div id="toast" role="status"></div>
 
@@ -158,67 +158,65 @@
 const OPEN = 1;
 
 const STAGES = [
-  { t:'HTML & CSS', d:'Real, responsive pages, published on the web.', days:[
+  { t:'HTML & CSS', d:'Fast foundations: real, responsive pages, published on the web.', days:[
     ['How a webpage is made', ['Page structure','h1, p, img, a, button','Live editing'], 'Your profile page', 0],
-    ['CSS: painting the page', ['Adding CSS 3 ways','Selectors & specificity','Colours & fonts','The cascade'], 'Style your Day 01 profile page', 0],
-    ['Box model & units', ['margin, padding, border','box-sizing & display','px, rem, %, vw'], 'A polished profile card', 0],
-    ['Semantic HTML, forms & tables', ['header, nav, main, footer','Forms & inputs','Tables','Accessibility basics'], 'A styled sign-up form', 0],
-    ['Flexbox', ['Main & cross axis','Alignment & gap','Wrapping'], 'A navbar and hero section', 0],
-    ['CSS Grid', ['Columns & rows','Areas & auto-fit','Grid vs Flexbox'], 'A photo gallery and dashboard layout', 0],
-    ['Responsive design', ['Mobile-first','Media queries','clamp() & fluid type','Responsive images'], 'Make your layouts work on phones', 0],
-    ['CSS that feels alive', ['CSS variables','Pseudo-classes & elements','Transitions & animations'], 'Animated cards and a dark-mode toggle', 0],
-    ['Git & GitHub', ['Commits & branches','Push & pull requests','GitHub Pages'], 'Publish your site with a live link', 0],
-    ['Project: a landing page', ['From design to code','Responsive & accessible'], 'A multi-section landing page, deployed', 1],
+    ['CSS foundations', ['Selectors & specificity','The cascade','Box model & units','Colours & fonts'], 'Style your Day 01 profile page', 0],
+    ['Semantic HTML & forms', ['header, nav, main, footer','Forms, inputs & tables','Accessibility basics'], 'A styled sign-up form', 0],
+    ['Flexbox & Grid', ['Flexbox alignment','Grid columns & areas','Which one when'], 'A navbar, hero and card grid', 0],
+    ['Responsive & modern CSS', ['Mobile-first & media queries','clamp() & CSS variables','Transitions'], 'A responsive page with dark mode', 0],
+    ['Git, GitHub & project', ['Commits, branches & PRs','GitHub Pages'], 'A landing page, live on GitHub Pages', 1],
   ]},
-  { t:'JavaScript', d:'Logic, the DOM and data from the internet.', days:[
+  { t:'JavaScript', d:'The language of the web, from basics to how it really works.', days:[
     ['JavaScript essentials', ['Variables & types','Operators & conditions','DevTools console'], 'A tip calculator', 0],
-    ['Functions & loops', ['Arrow functions','Scope','Callbacks','Loops'], 'Small utility functions', 0],
+    ['Functions & scope', ['Arrow functions','Callbacks','Loops & scope'], 'Reusable utility functions', 0],
     ['Arrays & objects', ['map, filter, reduce, find','Destructuring & spread','Sorting'], 'Search and filter a product list', 0],
     ['The DOM', ['Selecting & creating elements','Rendering from data','Classes & styles'], 'Product cards built from an array', 0],
     ['Events & forms', ['click, input, submit','Event delegation','Live validation'], 'A form with live validation', 0],
     ['Project: a to-do app', ['DOM + events + state','localStorage'], 'Add, edit, delete and filter tasks', 1],
-    ['Asynchronous JavaScript', ['The event loop','Promises','async / await & try/catch'], 'A fake loading flow with errors', 0],
+    ['Asynchronous JavaScript', ['The event loop','Promises','async / await & errors'], 'A loading flow with error handling', 0],
     ['Fetch & REST APIs', ['HTTP methods & status codes','JSON','Loading & error states'], 'A user directory from a public API', 0],
-    ['Modules & tooling', ['ES modules','npm & package.json','Vite'], 'Split your app into modules', 0],
-    ['JavaScript under the hood', ['Closures','this & classes','Optional chaining'], 'Interview-style exercises', 0],
-    ['Project: a search app', ['API + DOM + async','Debounced search'], 'A movie or weather search app', 1],
-    ['Debugging & problem-solving', ['Breakpoints','Reading errors','The Network tab'], 'Fix a broken app together', 0],
+    ['Modules & tooling', ['ES modules','npm & Vite','ESLint & Prettier'], 'Split your app into modules', 0],
+    ['JavaScript under the hood', ['Closures & hoisting','this','Prototypes & classes'], 'Interview-style exercises', 0],
+    ['Patterns that scale', ['Debounce & throttle','Higher-order functions','Immutability'], 'A debounced live search', 0],
+    ['Browser APIs', ['Storage','URL & history','Intersection Observer'], 'Infinite scroll with a shareable URL', 0],
+    ['Project: an API app', ['Search, filters & pagination'], 'A movie or weather app', 1],
+    ['Debugging & interview practice', ['Breakpoints','The Network tab','Common JS questions'], 'Fix a broken app together', 0],
   ]},
   { t:'React fundamentals', d:'Thinking in components.', days:[
     ['Hello, React', ['Why React','Vite setup','JSX & components'], 'Turn a static page into components', 0],
     ['Props & composition', ['Props & children','Lists & keys','Conditional rendering'], 'A product catalogue UI', 0],
-    ['State & events', ['useState','Event handlers','Controlled inputs'], 'A counter and a live form', 0],
-    ['Data flow', ['Lifting state up','Derived state','Parent & child'], 'A shopping cart', 0],
-    ['useEffect & fetching', ['Side effects','Fetching data','Cleanup'], 'An API-powered list', 0],
+    ['State & events', ['useState','Event handlers','Updating arrays & objects'], 'A counter and a like button list', 0],
+    ['Forms in React', ['Controlled inputs','Several fields','Handling submit'], 'A booking form', 0],
+    ['Thinking in React', ['Lifting state up','Derived state','Splitting components'], 'A shopping cart', 0],
+    ['useEffect & fetching', ['Dependencies','Fetching data','Cleanup & race conditions'], 'An API-powered list', 0],
     ['Tailwind CSS', ['Utility classes','Responsive variants','Reusable components'], 'Restyle the catalogue with Tailwind', 0],
-    ['React Router', ['Routes & links','URL params','Layouts & 404'], 'A multi-page shop', 0],
-    ['Project: a React app', ['Router + API + state'], 'A multi-page app with live data', 1],
+    ['React Router', ['Routes & links','URL params','Nested layouts & 404'], 'A multi-page shop', 0],
+    ['Project: build day 1', ['Router + API + state'], 'The pages and data of your app', 1],
+    ['Project: build day 2', ['Finishing & code review'], 'A finished multi-page React app', 1],
   ]},
   { t:'Advanced React', d:'The tools real teams use.', days:[
-    ['More hooks', ['useRef','useContext','useReducer'], 'A theme switcher and a cart reducer', 0],
+    ['useRef & useReducer', ['Refs & the DOM','Reducers','Complex state'], 'A cart with a reducer', 0],
+    ['Context & app-wide state', ['createContext','Providers','Avoiding prop drilling'], 'A theme and user context', 0],
     ['Custom hooks & structure', ['Reusing logic','Folder structure'], 'useFetch and useLocalStorage hooks', 0],
-    ['Forms at scale', ['React Hook Form','Zod validation'], 'A multi-step sign-up form', 0],
-    ['Server state', ['TanStack Query','Caching','Mutations'], 'A cached CRUD list', 0],
-    ['Global state', ['Redux Toolkit','Slices','When you need it'], 'A cart with Redux Toolkit', 0],
     ['TypeScript basics', ['Types & interfaces','Unions','Generics'], 'Type a JavaScript module', 0],
-    ['TypeScript with React', ['Typing props & state','Events','API responses'], 'Convert a component to TypeScript', 0],
+    ['TypeScript with React', ['Typing props & state','Events','API responses'], 'Convert components to TypeScript', 0],
+    ['Forms at scale', ['React Hook Form','Zod validation'], 'A multi-step sign-up form', 0],
+    ['Server state', ['TanStack Query','Queries & caching','Loading states'], 'A cached data list', 0],
+    ['CRUD & mutations', ['Mutations','Optimistic updates','A mock REST API'], 'Create, edit and delete items', 0],
+    ['Global state', ['Redux Toolkit','Slices','When you need it'], 'A cart with Redux Toolkit', 0],
+    ['Auth on the frontend', ['Login flow','Tokens','Protected routes'], 'Login and protected pages', 0],
     ['Performance', ['memo, useMemo, useCallback','Lazy loading','Profiler'], 'Speed up a slow list', 0],
     ['Testing', ['Vitest','React Testing Library'], 'Tests for your components', 0],
-    ['Accessibility & UX', ['Keyboard & ARIA','Empty, loading & error states'], 'Audit and fix an app', 0],
+    ['Production-ready UI', ['Error boundaries','Accessibility','Empty & error states'], 'Audit and fix an app', 0],
+    ['Deploy like a pro', ['Production builds','Env variables','Vercel & CI basics'], 'Your app live with auto-deploys', 0],
   ]},
-  { t:'Frontend meets backend', d:'Connecting React to the MERN API.', days:[
-    ['Talking to Express', ['axios & an API layer','Environment variables','CORS'], 'Connect React to the course API', 0],
-    ['Authentication', ['Login & sign-up','JWT','Protected routes'], 'Login with an auth context', 0],
-    ['A CRUD dashboard', ['Tables & forms','Pagination','Search & filters'], 'An admin dashboard', 0],
-    ['Uploads & errors', ['File & image upload','Error boundaries','Toasts'], 'A profile photo upload', 0],
-    ['Deployment', ['Production builds','Vercel or Netlify','CI basics'], 'Your app live, talking to the live API', 0],
-  ]},
-  { t:'Final project', d:'Your own full-stack app, then getting ready for work.', days:[
+  { t:'Final project', d:'Your own app from idea to demo, ready for the backend part.', days:[
     ['Final project kick-off', ['Idea & wireframes','Component & data plan','Repo & tasks'], 'Your project plan and repository', 1],
-    ['Build day 1', ['Core features'], 'The main screens working', 1],
-    ['Build day 2', ['Backend integration','Code review'], 'Real data, reviewed code', 1],
-    ['Polish & job prep', ['Testing & deploying','Portfolio & CV','React interview questions'], 'A deployed project and a portfolio', 1],
-    ['Demo day', ['Present your app','What to learn next'], 'Show your project to the class', 1],
+    ['Build day 1', ['Core screens'], 'The main pages working', 1],
+    ['Build day 2', ['Data, state & forms'], 'Real data flowing through your app', 1],
+    ['Build day 3', ['Polish & code review'], 'A reviewed, tested app', 1],
+    ['Deploy & portfolio', ['Going live','Portfolio & CV','React interview questions'], 'A deployed project and a portfolio', 1],
+    ['Demo day', ['Present your app','Next up: the backend'], 'Show your project to the class', 1],
   ]},
 ];
 
