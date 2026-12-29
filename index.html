@@ -83,6 +83,7 @@
   .day .d{font-family:"Special Elite",monospace;font-size:12px;letter-spacing:.14em;color:var(--dim);display:flex;align-items:center;gap:7px}
   .day .t{font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600;line-height:1.15;margin-top:8px;color:#BDB49F}
   .day .k{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  .day .part{align-self:flex-start;margin-top:6px;font-family:"Special Elite",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);border:1px solid rgba(156,201,238,.35);border-radius:4px;padding:2px 6px}
   .day .b{margin-top:auto;padding-top:12px;font-size:13px;line-height:1.4;color:var(--dim)}
   .day .b i{font-style:normal;font-family:"Special Elite",monospace;font-size:10px;letter-spacing:.14em;color:var(--leaf);margin-right:7px}
   .day.open .b{color:#E8DCC0}.day.next .b{color:#C9DAE8}
@@ -161,9 +162,9 @@ const STAGES = [
   { t:'HTML & CSS', d:'Fast foundations: real, responsive pages, published on the web.', days:[
     ['How a webpage is made', ['Page structure','h1, p, img, a, button','Live editing'], 'Your profile page', 0],
     ['CSS foundations', ['Selectors & specificity','The cascade','Box model & units','Colours & fonts'], 'Style your Day 01 profile page', 0],
-    ['Semantic HTML & forms', ['header, nav, main, footer','Forms, inputs & tables','Accessibility basics'], 'A styled sign-up form', 0],
-    ['Flexbox & Grid', ['Flexbox alignment','Grid columns & areas','Which one when'], 'A navbar, hero and card grid', 0],
-    ['Responsive & modern CSS', ['Mobile-first & media queries','clamp() & CSS variables','Transitions'], 'A responsive page with dark mode', 0],
+    ['Semantic HTML & forms', ['header, nav, main, footer','Forms, inputs & tables','Hover, focus & transitions'], 'A styled sign-up form', 0],
+    ['Layouts: Flexbox & Grid', ['Flexbox alignment & gap','Grid columns & areas','Which one when'], 'A full page layout: navbar, hero and card grid', 0, 'Part 1 of 2'],
+    ['Layouts: responsive design', ['Mobile-first & media queries','Responsive Flexbox & Grid','clamp(), CSS variables & images'], 'Your Day 04 layout, working on every screen', 0, 'Part 2 of 2'],
     ['Git, GitHub & project', ['Commits, branches & PRs','GitHub Pages'], 'A landing page, live on GitHub Pages', 1],
   ]},
   { t:'JavaScript', d:'The language of the web, from basics to how it really works.', days:[
@@ -228,7 +229,7 @@ const CAL = '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" r
 const pad = n => String(n).padStart(2,'0');
 
 let total = 0; const all = [];
-STAGES.forEach(s => s.days.forEach(d => all.push({ day: ++total, t: d[0], k: d[1], b: d[2], proj: !!d[3], stage: s })));
+STAGES.forEach(s => s.days.forEach(d => all.push({ day: ++total, t: d[0], k: d[1], b: d[2], proj: !!d[3], part: d[4] || '', stage: s })));
 
 /* stages + days */
 let road = '', nav = '';
@@ -245,7 +246,7 @@ function card(d){
   const open = d.day <= OPEN, next = d.day === OPEN + 1;
   const cls = 'day ' + (open ? 'open' : next ? 'next locked' : 'locked') + (d.proj ? ' proj' : '');
   const st = open ? `open ${OPENI}` : next ? `next class ${CAL}` : `locked ${LOCK}`;
-  const inner = `<span class="d">DAY ${pad(d.day)}</span><span class="st">${st}</span><p class="t">${esc(d.t)}</p><span class="k">${d.k.map(x => `<span>${esc(x)}</span>`).join('')}</span><span class="b"><i>BUILD</i>${esc(d.b)}</span>`;
+  const inner = `<span class="d">DAY ${pad(d.day)}</span><span class="st">${st}</span><p class="t">${esc(d.t)}</p>${d.part ? `<span class="part">${esc(d.part)}</span>` : ''}<span class="k">${d.k.map(x => `<span>${esc(x)}</span>`).join('')}</span><span class="b"><i>BUILD</i>${esc(d.b)}</span>`;
   return open ? `<a class="${cls}" href="day${pad(d.day)}/">${inner}</a>`
               : `<div class="${cls}" data-day="${d.day}" tabindex="0" role="button" aria-disabled="true">${inner}</div>`;
 }
@@ -254,8 +255,8 @@ $('#road').innerHTML = road; $('#nav').innerHTML = nav;
 /* open now + next class */
 const cur = all[Math.min(OPEN, total) - 1], nxt = all[OPEN];
 $('#now').innerHTML =
-  `<a class="feat" href="day${pad(cur.day)}/"><div><span class="tag">OPEN NOW · DAY ${pad(cur.day)} OF ${total}</span><p class="t">${esc(cur.t)}</p><p class="k">${cur.k.map(esc).join(' · ')}</p><p class="k"><b>Built in class:</b> ${esc(cur.b)}</p></div><span class="go">Open the notebook →</span></a>` +
-  (nxt ? `<div class="feat next"><div><span class="tag">NEXT CLASS · DAY ${pad(nxt.day)}</span><p class="t">${esc(nxt.t)}</p><p class="k">${nxt.k.map(esc).join(' · ')}</p><p class="k"><b>You'll build:</b> ${esc(nxt.b)}</p></div><span class="go">🔒 Opens on class day</span></div>` : '');
+  `<a class="feat" href="day${pad(cur.day)}/"><div><span class="tag">OPEN NOW · DAY ${pad(cur.day)} OF ${total}${cur.part ? ' · ' + esc(cur.part).toUpperCase() : ''}</span><p class="t">${esc(cur.t)}</p><p class="k">${cur.k.map(esc).join(' · ')}</p><p class="k"><b>Built in class:</b> ${esc(cur.b)}</p></div><span class="go">Open the notebook →</span></a>` +
+  (nxt ? `<div class="feat next"><div><span class="tag">NEXT CLASS · DAY ${pad(nxt.day)}${nxt.part ? ' · ' + esc(nxt.part).toUpperCase() : ''}</span><p class="t">${esc(nxt.t)}</p><p class="k">${nxt.k.map(esc).join(' · ')}</p><p class="k"><b>You'll build:</b> ${esc(nxt.b)}</p></div><span class="go">🔒 Opens on class day</span></div>` : '');
 
 /* progress */
 $('#count').textContent = `${Math.min(OPEN,total)} / ${total}`;
