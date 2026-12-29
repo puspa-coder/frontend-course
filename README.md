@@ -8,4 +8,6 @@ Interactive class notebooks for the frontend part of the Skill Shikshya MERN cou
 |---|---|---|
 | 01 | How a webpage is made | [day01](https://puspa-coder.github.io/frontend-course/day01/) |
 
+The full 50-day road map is on the course home page.
+
 Each notebook is a single HTML file. Open it in Chrome, Edge or Safari. On a phone, turn it sideways.

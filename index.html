@@ -5,53 +5,265 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#17140F">
 <title>Frontend Development · Skill Shikshya MERN course</title>
+<meta name="description" content="50 days of frontend for the Skill Shikshya MERN course: HTML, CSS, JavaScript and React, one interactive notebook per class.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
+  :root{--bg:#17140F;--cream:#F3E9CF;--muted:#CFC6B2;--dim:#8D846F;--hl:#F3DE93;--burg:#5E2333;--burg2:#8E3B4A;--sky:#9CC9EE;--pen:#3E7CB1;--leaf:#A6DBA9;--line:rgba(255,255,255,.08)}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{min-height:100dvh;background:radial-gradient(ellipse at 50% 0%,#3A3226,#17140F 70%);color:#F3E9CF;font-family:"DM Sans",system-ui,sans-serif;padding:clamp(28px,6vw,72px) clamp(18px,5vw,64px) 60px}
-  .wrap{max-width:1080px;margin:0 auto}
-  .kick{font-family:"Special Elite",monospace;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#F3DE93}
-  h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(40px,7vw,76px);letter-spacing:-.03em;line-height:1;margin-top:10px}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  body{min-height:100dvh;background:radial-gradient(ellipse at 50% -10%,#3A3226,var(--bg) 60%) fixed,var(--bg);color:var(--cream);font-family:"DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,5vw,56px)}
+  a{color:inherit}
+
+  /* ---------- hero ---------- */
+  header.wrap{padding-top:clamp(34px,7vw,80px);padding-bottom:10px}
+  .kick{font-family:"Special Elite",monospace;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--hl)}
+  h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(40px,7.4vw,80px);letter-spacing:-.035em;line-height:.98;margin-top:12px}
   h1 em{font-weight:400;color:#E8A3B1}
-  .sub{margin-top:14px;font-size:clamp(16px,2vw,19px);line-height:1.5;color:#CFC6B2;max-width:640px}
-  .hand{font-family:Caveat,cursive;font-size:24px;color:#9CC9EE;margin-top:6px}
-  .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;margin-top:44px}
-  .book{position:relative;display:block;text-decoration:none;color:#F3E9CF;aspect-ratio:3/2;border-radius:6px 12px 12px 6px;padding:18px 20px 18px 34px;
-        background:var(--c,#5E2333);box-shadow:inset 12px 0 0 rgba(0,0,0,.22),0 18px 30px -12px rgba(0,0,0,.7);transition:transform .25s,box-shadow .25s;overflow:hidden}
-  .book::after{content:"";position:absolute;inset:10px 10px 10px 24px;border:1.5px solid rgba(243,222,147,.45);border-radius:4px;pointer-events:none}
-  .book:hover,.book:focus-visible{transform:translateY(-6px) rotate(-.6deg);box-shadow:inset 12px 0 0 rgba(0,0,0,.22),0 28px 40px -14px rgba(0,0,0,.8)}
-  .book .d{font-family:"Special Elite",monospace;font-size:13px;letter-spacing:.16em;color:#F3DE93}
-  .book .t{font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:600;line-height:1.08;letter-spacing:-.01em;margin-top:10px}
-  .book .go{position:absolute;right:22px;bottom:18px;font-size:14px;font-weight:700;color:#F3DE93}
-  .book.soon{--c:#2A251D;color:#8D846F;pointer-events:none}
-  .book.soon .d,.book.soon .go{color:#8D846F}
-  .tips{margin-top:52px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-  .tip{background:rgba(255,255,255,.05);border-radius:14px;padding:18px 20px;font-size:15px;line-height:1.55;color:#CFC6B2}
-  .tip b{display:block;color:#F3E9CF;font-size:16px;margin-bottom:4px}
-  footer{margin-top:48px;font-size:13px;color:#8D846F}
+  .sub{margin-top:16px;font-size:clamp(16px,2vw,19px);line-height:1.55;color:var(--muted);max-width:660px}
+  .hand{font-family:Caveat,cursive;font-size:25px;color:var(--sky);margin-top:6px}
+
+  .progress{margin-top:30px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .bar{flex:1;min-width:220px;max-width:520px;height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--burg2),var(--hl));transition:width 1s cubic-bezier(.3,.8,.3,1)}
+  .progress b{font-family:Fraunces,serif;font-size:22px}
+  .progress span{font-size:14px;color:var(--dim)}
+
+  /* ---------- open now ---------- */
+  .now{margin-top:34px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+  @media (max-width:760px){.now{grid-template-columns:1fr}}
+  .feat{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:220px;padding:24px 26px 22px 44px;border-radius:8px 16px 16px 8px;text-decoration:none;
+        background:var(--c,var(--burg));box-shadow:inset 14px 0 0 rgba(0,0,0,.22),0 24px 40px -18px rgba(0,0,0,.8);overflow:hidden;transition:transform .25s}
+  .feat::after{content:"";position:absolute;inset:12px 12px 12px 30px;border:1.5px solid rgba(243,222,147,.45);border-radius:5px;pointer-events:none}
+  a.feat:hover,a.feat:focus-visible{transform:translateY(-4px) rotate(-.4deg)}
+  .feat .tag{font-family:"Special Elite",monospace;font-size:12px;letter-spacing:.16em;color:var(--hl)}
+  .feat .t{font-family:Fraunces,Georgia,serif;font-size:clamp(28px,3.6vw,40px);font-weight:600;line-height:1.02;letter-spacing:-.02em;margin-top:10px}
+  .feat .k{font-size:15px;color:#E8DCC0;margin-top:10px;line-height:1.5}
+  .feat .go{align-self:flex-start;margin-top:18px;font-weight:700;font-size:15px;background:var(--hl);color:#2A1A10;padding:9px 16px;border-radius:999px}
+  .feat.next{--c:#22303B;box-shadow:inset 14px 0 0 rgba(0,0,0,.25),0 24px 40px -18px rgba(0,0,0,.8)}
+  .feat.next::after{border-color:rgba(156,201,238,.4);border-style:dashed}
+  .feat.next .tag{color:var(--sky)}
+  .feat.next .go{background:rgba(156,201,238,.16);color:var(--sky)}
+
+  /* ---------- stage nav ---------- */
+  nav{position:sticky;top:0;z-index:5;margin-top:52px;background:rgba(23,20,15,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none}
+  nav .wrap::-webkit-scrollbar{display:none}
+  nav a{flex:none;text-decoration:none;font-size:14px;font-weight:500;color:var(--muted);padding:8px 14px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+  nav a b{color:var(--hl);font-family:"Special Elite",monospace;font-weight:400;margin-right:6px}
+  nav a:hover,nav a.on{background:rgba(255,255,255,.08);color:var(--cream)}
+
+  /* ---------- roadmap ---------- */
+  .roadtitle{margin-top:46px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .roadtitle h2{font-family:Fraunces,Georgia,serif;font-size:clamp(30px,4vw,44px);font-weight:600;letter-spacing:-.02em}
+  .roadtitle p{color:var(--dim);font-size:15px}
+  .stage{position:relative;margin-top:34px;padding-left:clamp(0px,3vw,34px)}
+  .stage::before{content:"";position:absolute;left:clamp(0px,1.1vw,12px);top:62px;bottom:-34px;border-left:2px dashed rgba(243,222,147,.18)}
+  .stage:last-of-type::before{bottom:0}
+  @media (max-width:560px){.stage::before{display:none}}
+  .sh{display:flex;align-items:flex-start;gap:16px}
+  .sn{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:600;font-size:20px;background:#2A251D;border:2px solid rgba(243,222,147,.35);color:var(--hl);position:relative;z-index:1;margin-left:clamp(-34px,-3vw,0px)}
+  .stage.live .sn{background:var(--burg2);border-color:var(--hl);color:#fff}
+  .sh h3{font-family:Fraunces,Georgia,serif;font-size:clamp(22px,2.8vw,28px);font-weight:600;letter-spacing:-.01em;line-height:1.1}
+  .sh p{color:var(--muted);font-size:15px;margin-top:4px;line-height:1.45}
+  .sh .rng{display:inline-block;margin-top:8px;font-family:"Special Elite",monospace;font-size:12px;letter-spacing:.12em;color:var(--dim)}
+  .sh .rng em{font-style:normal;color:var(--hl)}
+
+  .days{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:14px;margin-top:18px}
+  .day{position:relative;display:flex;flex-direction:column;min-height:158px;padding:16px 16px 14px 28px;border-radius:5px 12px 12px 5px;text-decoration:none;overflow:hidden;
+       background:#221E17;border:1px solid rgba(255,255,255,.06);box-shadow:inset 9px 0 0 rgba(0,0,0,.25);transition:transform .2s,background .2s}
+  .day .d{font-family:"Special Elite",monospace;font-size:12px;letter-spacing:.14em;color:var(--dim);display:flex;align-items:center;gap:7px}
+  .day .t{font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600;line-height:1.15;margin-top:8px;color:#BDB49F}
+  .day .k{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:12px}
+  .day .k span{font-size:12px;color:var(--dim);border:1px solid rgba(255,255,255,.09);border-radius:999px;padding:3px 9px}
+  .day .st{position:absolute;right:12px;top:13px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:5px}
+  .day .st svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .day.proj .d::after{content:"PROJECT";font-size:10px;letter-spacing:.12em;color:var(--leaf);border:1px solid rgba(166,219,169,.35);border-radius:4px;padding:1px 5px}
+  /* locked */
+  .day.locked{cursor:not-allowed}
+  .day.locked::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(255,255,255,.018) 10px 20px);pointer-events:none}
+  .day.locked.shake{animation:shake .4s}
+  @keyframes shake{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+  /* open */
+  .day.open{background:var(--burg);border-color:rgba(243,222,147,.25);box-shadow:inset 9px 0 0 rgba(0,0,0,.25),0 16px 28px -16px rgba(0,0,0,.9);cursor:pointer}
+  .day.open .t{color:var(--cream)}
+  .day.open .d{color:var(--hl)}
+  .day.open .k span{color:#E8DCC0;border-color:rgba(243,222,147,.25)}
+  .day.open .st{color:var(--hl)}
+  .day.open:hover,.day.open:focus-visible{transform:translateY(-4px)}
+  /* next class */
+  .day.next{background:#1F2830;border:1px dashed rgba(156,201,238,.45)}
+  .day.next .t{color:#DCE9F4}
+  .day.next .d,.day.next .st{color:var(--sky)}
+
+  .tips{margin-top:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+  .tip{background:rgba(255,255,255,.05);border-radius:14px;padding:18px 20px;font-size:15px;line-height:1.55;color:var(--muted)}
+  .tip b{display:block;color:var(--cream);font-size:16px;margin-bottom:4px}
+  footer{margin:46px 0 40px;font-size:13px;color:var(--dim);line-height:1.6}
+
+  #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#F3E9CF;color:#1D1B16;font-weight:600;font-size:15px;padding:12px 18px;border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:all .3s;max-width:90vw;text-align:center;z-index:9}
+  #toast.show{opacity:1;transform:translateX(-50%)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<header class="wrap">
   <p class="kick">Skill Shikshya · MERN course · Frontend</p>
-  <h1>Class <em>notebooks.</em></h1>
-  <p class="sub">One notebook for every class. Open today's, turn the pages at your own speed, and come back to any of them whenever you need to.</p>
+  <h1>50 days of <em>frontend.</em></h1>
+  <p class="sub">From your first HTML tag to your own React app. One interactive notebook for every class. A new one opens on each class day, and you can come back to any open one whenever you need to.</p>
   <p class="hand">with Puspa Limbu, Frontend Developer at Vrit</p>
+  <div class="progress"><div class="bar"><i id="bar"></i></div><b id="count"></b><span id="countSub"></span></div>
+  <div class="now" id="now"></div>
+</header>
 
-  <div class="shelf">
-    <!-- add a new class: copy one <a class="book"> block, change the day, title, link and colour -->
-    <a class="book" href="day01/" style="--c:#5E2333"><span class="d">DAY 01</span><p class="t">How a webpage is made</p><span class="go">open →</span></a>
-    <div class="book soon"><span class="d">DAY 02</span><p class="t">Coming next class</p><span class="go">soon</span></div>
-  </div>
+<nav aria-label="Stages"><div class="wrap" id="nav"></div></nav>
+
+<main class="wrap">
+  <div class="roadtitle"><h2>The road map</h2><p>The plan for all 50 classes. It may shift a little as we go.</p></div>
+  <div id="road"></div>
 
   <div class="tips">
     <div class="tip"><b>📱 On a phone</b>Open the link in Chrome or Safari and turn your phone sideways. Swipe left for the next page and right to go back.</div>
     <div class="tip"><b>💻 On a laptop</b>Use → and ← to turn pages. Press F for full screen and G to jump to any page.</div>
     <div class="tip"><b>✎ Make it yours</b>Tap ✎ draw to write on any page with a pen, chalk or highlighter. Your notes stay until you reload.</div>
   </div>
-  <footer>Frontend part of the Skill Shikshya MERN course.</footer>
-</div>
+  <footer>Frontend part of the Skill Shikshya MERN course.<br>The M, E and N (MongoDB, Express and Node) are taught in the backend part of the course.</footer>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+/* ======================================================================
+   HOW TO OPEN A NEW CLASS
+   1. Put the student notebook in a folder named after the day, e.g. day02/index.html
+   2. Change OPEN below to the newest open day (2, 3, 4 ...)
+   That's it: earlier days open, the next one shows as "next class", the rest stay locked.
+   ====================================================================== */
+const OPEN = 1;
+
+const STAGES = [
+  { t:'Web foundations', d:'Pages that look good on any screen.', days:[
+    ['How a webpage is made', ['What HTML is','Tags & elements','Your first page'], 0],
+    ['Text, links & images', ['Headings & lists','Links','Images & file paths'], 0],
+    ['Forms & tables', ['Inputs & labels','Buttons','Tables'], 0],
+    ['Meaningful HTML', ['Semantic tags','Accessibility','Mini project: about-me page'], 1],
+    ['Your first CSS', ['What CSS is','Selectors','Colours & fonts'], 0],
+    ['The box model', ['Margin & padding','Borders','Width & box-sizing'], 0],
+    ['Text, colour & backgrounds', ['Units: px, rem, %','Google Fonts','Backgrounds'], 0],
+    ['Flexbox', ['Rows & columns','Aligning things','Spacing with gap'], 0],
+    ['CSS Grid', ['Grid layouts','Rows & columns','Card grids'], 0],
+    ['Position & polish', ['Position & z-index','Hover & focus','Transitions'], 0],
+    ['Responsive design', ['Mobile-first','Media queries','Fluid images'], 0],
+    ['Project: a responsive landing page', ['HTML + CSS together','Works on any screen'], 1],
+    ['Git & GitHub', ['Saving versions','Pushing to GitHub','Publishing with Pages'], 0],
+  ]},
+  { t:'JavaScript fundamentals', d:'Making pages react to people.', days:[
+    ['Hello, JavaScript', ['What JS does','The console','Variables & data types'], 0],
+    ['Making decisions', ['Operators','if / else','Comparisons'], 0],
+    ['Loops & arrays', ['Lists of things','for loops','Looping over arrays'], 0],
+    ['Functions', ['Inputs & return','Arrow functions','Scope'], 0],
+    ['Objects & array methods', ['Objects','map, filter, find','Arrays of objects'], 0],
+    ['The DOM', ['Finding elements','Changing text & styles','Adding elements'], 0],
+    ['Events', ['Clicks','Typing & forms','preventDefault'], 0],
+    ['Project: a to-do list', ['DOM + events','Saving with localStorage'], 1],
+    ['Modern JavaScript', ['Template literals','Destructuring & spread','Modules'], 0],
+    ['Waiting for things', ['setTimeout','Promises','async / await'], 0],
+    ['Fetching data from APIs', ['JSON','fetch','Mini project: a live data app'], 1],
+  ]},
+  { t:'React fundamentals', d:'Building pages from reusable pieces.', days:[
+    ['Why React?', ['What React solves','Setting up with Vite','Project structure'], 0],
+    ['Components & JSX', ['Your first component','JSX rules','Nesting components'], 0],
+    ['Props', ['Passing data','Reusable cards','children'], 0],
+    ['Lists & conditions', ['Rendering lists','Keys','Showing & hiding'], 0],
+    ['Styling React apps', ['CSS in React','Class names','Component styles'], 0],
+    ['Project: a React portfolio', ['A page built from components'], 1],
+  ]},
+  { t:'Practical React', d:'The features real apps need.', days:[
+    ['State with useState', ['What state is','Updating state','Re-rendering'], 0],
+    ['Forms in React', ['Controlled inputs','Handling submit','Several inputs'], 0],
+    ['Sharing state', ['Lifting state up','Parent & child data'], 0],
+    ['useEffect', ['Side effects','Running code on load','Cleaning up'], 0],
+    ['APIs in React', ['Fetching in components','Loading & error states'], 0],
+    ['Routing', ['React Router','Pages & links','URL parameters'], 0],
+    ['Context & useRef', ['Global state with Context','useRef'], 0],
+    ['Custom hooks', ['Reusing logic','Organising folders'], 0],
+    ['Better forms', ['Validation','Helpful error messages'], 0],
+    ['Project: a multi-page app', ['Routing + API + state'], 1],
+  ]},
+  { t:'Building real apps', d:'Putting it all together, then making it better.', days:[
+    ['Planning an app', ['Idea to screens','Breaking into components','Data flow'], 0],
+    ['Talking to your backend', ['Connecting to the MERN API','Create, read, update, delete'], 0],
+    ['Login on the frontend', ['Login & sign-up forms','Tokens','Protected pages'], 0],
+    ['Debugging like a pro', ['DevTools','React DevTools','The Network tab'], 0],
+    ['Polish & deploy', ['Speed & accessibility','Environment variables','Going live'], 0],
+  ]},
+  { t:'Final project', d:'Your own app, plus revision and preparation.', days:[
+    ['Final project kick-off', ['Pick your idea','Plan screens & data'], 1],
+    ['Build day 1', ['Core pages & components'], 1],
+    ['Build day 2', ['Connect the data','Code review'], 1],
+    ['Revision & interview prep', ['HTML → CSS → JS → React','Common questions'], 0],
+    ['Demo day', ['Present your app','What to learn next'], 1],
+  ]},
+];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const LOCK = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const OPENI = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const CAL = '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>';
+const pad = n => String(n).padStart(2,'0');
+
+let total = 0; const all = [];
+STAGES.forEach(s => s.days.forEach(d => all.push({ day: ++total, t: d[0], k: d[1], proj: !!d[2], stage: s })));
+
+/* stages + days */
+let road = '', nav = '';
+STAGES.forEach((s, si) => {
+  const first = all.find(d => d.stage === s).day, last = first + s.days.length - 1;
+  const live = OPEN >= first && OPEN <= last;
+  nav += `<a href="#stage${si+1}"><b>${si+1}</b>${esc(s.t)}</a>`;
+  road += `<section class="stage${live ? ' live' : ''}" id="stage${si+1}">
+    <div class="sh"><span class="sn">${si+1}</span><div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p>
+    <span class="rng">DAYS ${pad(first)}–${pad(last)}${live ? ' · <em>WE ARE HERE</em>' : ''}</span></div></div>
+    <div class="days">${all.filter(d => d.stage === s).map(card).join('')}</div></section>`;
+});
+function card(d){
+  const open = d.day <= OPEN, next = d.day === OPEN + 1;
+  const cls = 'day ' + (open ? 'open' : next ? 'next locked' : 'locked') + (d.proj ? ' proj' : '');
+  const st = open ? `open ${OPENI}` : next ? `next class ${CAL}` : `locked ${LOCK}`;
+  const inner = `<span class="d">DAY ${pad(d.day)}</span><span class="st">${st}</span><p class="t">${esc(d.t)}</p><span class="k">${d.k.map(x => `<span>${esc(x)}</span>`).join('')}</span>`;
+  return open ? `<a class="${cls}" href="day${pad(d.day)}/">${inner}</a>`
+              : `<div class="${cls}" data-day="${d.day}" tabindex="0" role="button" aria-disabled="true">${inner}</div>`;
+}
+$('#road').innerHTML = road; $('#nav').innerHTML = nav;
+
+/* open now + next class */
+const cur = all[Math.min(OPEN, total) - 1], nxt = all[OPEN];
+$('#now').innerHTML =
+  `<a class="feat" href="day${pad(cur.day)}/"><div><span class="tag">OPEN NOW · DAY ${pad(cur.day)} OF ${total}</span><p class="t">${esc(cur.t)}</p><p class="k">${cur.k.map(esc).join(' · ')}</p></div><span class="go">Open the notebook →</span></a>` +
+  (nxt ? `<div class="feat next"><div><span class="tag">NEXT CLASS · DAY ${pad(nxt.day)}</span><p class="t">${esc(nxt.t)}</p><p class="k">${nxt.k.map(esc).join(' · ')}</p></div><span class="go">🔒 Opens on class day</span></div>` : '');
+
+/* progress */
+$('#count').textContent = `${Math.min(OPEN,total)} / ${total}`;
+$('#countSub').textContent = OPEN >= total ? 'every class is open 🎉' : `classes open · ${total - OPEN} to go`;
+requestAnimationFrame(() => setTimeout(() => $('#bar').style.width = (Math.min(OPEN,total) / total * 100) + '%', 120));
+
+/* locked cards: a little shake and a friendly note */
+let tt;
+function nope(el){
+  el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
+  const d = +el.dataset.day, t = $('#toast');
+  t.textContent = d === OPEN + 1 ? `Day ${pad(d)} opens in our next class.` : `Day ${pad(d)} is still locked. It opens when we get there.`;
+  t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2400);
+}
+document.addEventListener('click', e => { const el = e.target.closest('.day.locked'); if (el) nope(el); });
+document.addEventListener('keydown', e => { const el = e.target.closest && e.target.closest('.day.locked'); if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); nope(el); } });
+
+/* highlight the stage you're looking at in the nav */
+const links = [...document.querySelectorAll('nav a')];
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
+document.querySelectorAll('.stage').forEach(s => io.observe(s));
+</script>
 </body>
 </html>
