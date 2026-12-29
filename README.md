@@ -1,6 +1,6 @@
 # Frontend Development · Class notebooks
 
-Interactive class notebooks for the frontend part of the Vrit MERN course, by Puspa Limbu.
+Interactive class notebooks for the frontend part of the Skill Shikshya MERN course, by Puspa Limbu.
 
 **Open them here:** https://puspa-coder.github.io/frontend-course/
 
