@@ -1,0 +1,11 @@
+# Frontend Development · Class notebooks
+
+Interactive class notebooks for the frontend part of the Vrit MERN course, by Puspa Limbu.
+
+**Open them here:** https://puspa-coder.github.io/frontend-course/
+
+| Day | Topic | Link |
+|---|---|---|
+| 01 | How a webpage is made | [day01](https://puspa-coder.github.io/frontend-course/day01/) |
+
+Each notebook is a single HTML file. Open it in Chrome, Edge or Safari. On a phone, turn it sideways.
