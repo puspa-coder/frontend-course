@@ -247,7 +247,7 @@ function card(d){
   const cls = 'day ' + (open ? 'open' : next ? 'next locked' : 'locked') + (d.proj ? ' proj' : '');
   const st = open ? `open ${OPENI}` : next ? `next class ${CAL}` : `locked ${LOCK}`;
   const inner = `<span class="d">DAY ${pad(d.day)}</span><span class="st">${st}</span><p class="t">${esc(d.t)}</p>${d.part ? `<span class="part">${esc(d.part)}</span>` : ''}<span class="k">${d.k.map(x => `<span>${esc(x)}</span>`).join('')}</span><span class="b"><i>BUILD</i>${esc(d.b)}</span>`;
-  return open ? `<a class="${cls}" href="day${pad(d.day)}/">${inner}</a>`
+  return open ? `<a class="${cls}" href="day${pad(d.day)}/" target="_blank" rel="noopener">${inner}</a>`
               : `<div class="${cls}" data-day="${d.day}" tabindex="0" role="button" aria-disabled="true">${inner}</div>`;
 }
 $('#road').innerHTML = road; $('#nav').innerHTML = nav;
@@ -255,7 +255,7 @@ $('#road').innerHTML = road; $('#nav').innerHTML = nav;
 /* open now + next class */
 const cur = all[Math.min(OPEN, total) - 1], nxt = all[OPEN];
 $('#now').innerHTML =
-  `<a class="feat" href="day${pad(cur.day)}/"><div><span class="tag">OPEN NOW · DAY ${pad(cur.day)} OF ${total}${cur.part ? ' · ' + esc(cur.part).toUpperCase() : ''}</span><p class="t">${esc(cur.t)}</p><p class="k">${cur.k.map(esc).join(' · ')}</p><p class="k"><b>Built in class:</b> ${esc(cur.b)}</p></div><span class="go">Open the notebook →</span></a>` +
+  `<a class="feat" href="day${pad(cur.day)}/" target="_blank" rel="noopener"><div><span class="tag">OPEN NOW · DAY ${pad(cur.day)} OF ${total}${cur.part ? ' · ' + esc(cur.part).toUpperCase() : ''}</span><p class="t">${esc(cur.t)}</p><p class="k">${cur.k.map(esc).join(' · ')}</p><p class="k"><b>Built in class:</b> ${esc(cur.b)}</p></div><span class="go">Open the notebook ↗</span></a>` +
   (nxt ? `<div class="feat next"><div><span class="tag">NEXT CLASS · DAY ${pad(nxt.day)}${nxt.part ? ' · ' + esc(nxt.part).toUpperCase() : ''}</span><p class="t">${esc(nxt.t)}</p><p class="k">${nxt.k.map(esc).join(' · ')}</p><p class="k"><b>You'll build:</b> ${esc(nxt.b)}</p></div><span class="go">🔒 Opens on class day</span></div>` : '');
 
 /* progress */
